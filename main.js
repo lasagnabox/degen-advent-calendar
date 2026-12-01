@@ -158,6 +158,33 @@ class AdventCalendar {
   }
 }
 
+function setupAgeGate() {
+  const ageGate = document.getElementById('age-gate');
+  const app = document.getElementById('app');
+  const ageConfirm = document.getElementById('age-confirm');
+  const ageDecline = document.getElementById('age-decline');
+
+  const AGE_VERIFIED_KEY = 'degen-advent-age-verified';
+
+  if (localStorage.getItem(AGE_VERIFIED_KEY) === 'true') {
+    ageGate.style.display = 'none';
+    app.style.display = 'block';
+    new AdventCalendar();
+    return;
+  }
+
+  ageConfirm.addEventListener('click', () => {
+    localStorage.setItem(AGE_VERIFIED_KEY, 'true');
+    ageGate.style.display = 'none';
+    app.style.display = 'block';
+    new AdventCalendar();
+  });
+
+  ageDecline.addEventListener('click', () => {
+    window.location.href = 'https://www.google.com';
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  new AdventCalendar();
+  setupAgeGate();
 });

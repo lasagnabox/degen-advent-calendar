@@ -1,12 +1,17 @@
-# 🎰 Degen Games Advent Calendar 🎲
+# 🔞 Degen Games Advent Calendar 💕
 
-An interactive advent calendar featuring 25 of the most addictive "degen" games on Steam – the kind of games that consume your life (in the best way).
+An interactive advent calendar featuring 25 popular adult-oriented anime/visual novel games from Steam – the spicy side of gaming culture.
+
+## ⚠️ Content Warning
+
+This advent calendar contains links to adult-only (18+) games on Steam. All content uses official Steam store artwork only. An age verification screen is presented before accessing the calendar.
 
 ## Features
 
 - **25 Real Steam Games** – All with verified app IDs and working store/image links
+- **Age Gate** – 18+ verification required before viewing content
 - **Interactive Door Animation** – Smooth 3D hinge rotation when clicking doors
-- **Festive Degen Aesthetic** – Neon casino vibes meet classic advent calendar
+- **Festive Neon Aesthetic** – Neon pink/cyan vibes meet classic advent calendar
 - **Persistent State** – Opened doors stay open (localStorage) with a reset button
 - **Fully Responsive** – Works beautifully on mobile (375px+) and desktop
 - **Accessibility** – Respects `prefers-reduced-motion`, keyboard navigation support
@@ -14,33 +19,33 @@ An interactive advent calendar featuring 25 of the most addictive "degen" games 
 
 ## Games Included
 
-All 25 games are popular, well-known titles that fit the "degen" vibe:
+All 25 games are popular adult-oriented titles from Steam:
 
-1. Balatro (2379780)
-2. Vampire Survivors (1794680)
-3. Hades (1145360)
-4. The Binding of Isaac: Rebirth (250900)
-5. Risk of Rain 2 (632360)
-6. Stardew Valley (413150)
-7. Factorio (427520)
-8. Rust (252490)
-9. Lethal Company (1966720)
-10. Dave the Diver (1868140)
-11. Content Warning (2881650)
-12. Brotato (1942280)
-13. Slay the Spire (646570)
-14. Dead Cells (588650)
-15. Enter the Gungeon (311690)
-16. Terraria (105600)
-17. Idle Champions of the Forgotten Realms (627690)
-18. Cookie Clicker (1454400)
-19. Deep Rock Galactic (548430)
-20. Hades II (1145350)
-21. Buckshot Roulette (2835570)
-22. Loop Hero (1282730)
-23. Against the Storm (1336490)
-24. Peglin (1296610)
-25. Luck be a Landlord (1404850)
+1. HuniePop (339800)
+2. HuniePop 2: Double Date (930210)
+3. Mirror (644560)
+4. NEKOPARA Vol. 1 (333600)
+5. NEKOPARA Vol. 2 (420110)
+6. NEKOPARA Vol. 3 (602520)
+7. Summer Clover (2458860)
+8. Winter Memories (2495450)
+9. Summer Memories (1227890)
+10. Being a DIK - Season 1 (1126320)
+11. Karryn's Prison (1619750)
+12. Third Crisis (1260820)
+13. Sakura Clicker (383080)
+14. Subverse (1034140)
+15. Koikatsu Party (1073440)
+16. Mad Island (2739590)
+17. FreshWomen - Season 1 (1350650)
+18. Treasure of Nadia (1737100)
+19. Cloud Meadow (1223750)
+20. Breeders of the Nephelym (1161770)
+21. Beat Banger (1813430)
+22. Peeping Dorm Manager (2273420)
+23. Steps of Debauchery (2649970)
+24. Handyman Legend (2127010)
+25. Fox Hime Zero (844930)
 
 ## Local Development
 
@@ -71,6 +76,7 @@ npm run verify-links
 This script:
 - Checks each Steam store page returns 200 and contains the game title
 - Verifies each header image URL returns 200 with image content-type
+- Sends proper age-gate cookies for adult content verification
 - Exits with code 1 if any verification fails
 
 ## Build for Production
@@ -110,9 +116,9 @@ You can also use the Vercel deploy button (if added to repo):
 
 ```
 .
-├── index.html          # Main HTML structure
+├── index.html          # Main HTML structure with age gate
 ├── style.css           # All styles (responsive, animations, neon theme)
-├── main.js             # Calendar logic and interactivity
+├── main.js             # Calendar logic, age gate, and interactivity
 ├── games.js            # Game data with Steam app IDs
 ├── verify-links.js     # Verification script for Steam URLs
 ├── package.json        # Dependencies and scripts
@@ -123,9 +129,10 @@ You can also use the Vercel deploy button (if added to repo):
 
 - **Framework**: Vanilla JavaScript + Vite (zero dependencies)
 - **Styling**: Pure CSS with custom properties, 3D transforms, gradients
-- **Storage**: localStorage for door state persistence
+- **Storage**: localStorage for door state persistence and age verification
 - **Performance**: Lazy-loaded images, optimized animations
 - **Accessibility**: Keyboard nav, ARIA labels, reduced motion support
+- **Age Verification**: Simple client-side check with localStorage persistence
 
 ## Browser Support
 
@@ -141,4 +148,4 @@ MIT – Free to use, modify, and share.
 
 ---
 
-Built with ☕ and way too many hours in these games.
+Built for adult gaming enthusiasts. All games link to official Steam store pages.

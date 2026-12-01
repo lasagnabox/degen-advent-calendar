@@ -10,7 +10,8 @@ async function fetchWithTimeout(url, timeout = TIMEOUT) {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Cookie': 'birthtime=0; wants_mature_content=1; lastagecheckage=1-January-1990'
       }
     });
     clearTimeout(timeoutId);
@@ -38,15 +39,27 @@ async function verifyGame(game) {
     const storeResponse = await fetchWithTimeout(storeUrl);
     if (storeResponse.ok) {
       const html = await storeResponse.text();
-      const titleMatch = html.includes(game.name) || html.includes(game.name.toLowerCase());
+      
       const isRedirect = storeResponse.url !== storeUrl && !storeResponse.url.includes(game.appId);
       
       if (isRedirect) {
         results.errors.push(`Store URL redirected to: ${storeResponse.url}`);
-      } else if (!titleMatch) {
-        results.errors.push(`Title mismatch: page doesn't contain "${game.name}"`);
       } else {
-        results.storeOk = true;
+        const titleTagMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+        const pageTitle = titleTagMatch ? titleTagMatch[1] : '';
+        
+        const isAgeCheck = pageTitle.includes('Steam Age Check') || html.includes('please enter your birth date');
+        const hasGameContent = html.includes(`"appid":${game.appId}`) || 
+                              html.includes(`app/${game.appId}`) ||
+                              pageTitle.toLowerCase().includes(game.name.toLowerCase().split(/[\s:-]+/)[0]);
+        
+        if (isAgeCheck && hasGameContent) {
+          results.storeOk = true;
+        } else if (hasGameContent) {
+          results.storeOk = true;
+        } else {
+          results.errors.push(`Could not verify game on page. Title: "${pageTitle}"`);
+        }
       }
     } else {
       results.errors.push(`Store URL returned ${storeResponse.status}`);

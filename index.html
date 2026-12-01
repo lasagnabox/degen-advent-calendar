@@ -7,10 +7,21 @@
     <title>Degen Games Advent Calendar 2026</title>
   </head>
   <body>
-    <div id="app">
+    <div id="age-gate" class="age-gate">
+      <div class="age-gate-content">
+        <h1>🔞 Age Verification Required</h1>
+        <p>This advent calendar features adult-oriented content from Steam.</p>
+        <p>You must be 18 years or older to enter.</p>
+        <div class="age-gate-buttons">
+          <button id="age-confirm" class="age-btn age-confirm">I am 18 or older</button>
+          <button id="age-decline" class="age-btn age-decline">I am under 18</button>
+        </div>
+      </div>
+    </div>
+    <div id="app" style="display: none;">
       <header>
-        <h1>🎰 Degen Games Advent Calendar 🎲</h1>
-        <p>25 games that will consume your life (Steam edition)</p>
+        <h1>🔞 Degen Games Advent Calendar 💕</h1>
+        <p>25 spicy Steam games to unwrap this December</p>
         <button id="reset-btn" class="reset-btn">Reset All Doors</button>
       </header>
       <main>
