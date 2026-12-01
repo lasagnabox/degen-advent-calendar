@@ -83,7 +83,7 @@ function initChristmasLights() {
   for (let i = 0; i < lightCount; i++) {
     lights.push({
       x: (i * window.innerWidth) / lightCount + 25,
-      y: 30,
+      y: 35,
       color: colors[i % colors.length],
       brightness: Math.random()
     });
@@ -92,20 +92,20 @@ function initChristmasLights() {
   function animateLights() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    // Draw wire
+    // Draw wire at the top
     ctx.strokeStyle = 'rgba(100, 100, 100, 0.5)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(0, 20);
+    ctx.moveTo(0, 15);
     for (let i = 0; i < lightCount; i++) {
       const x = (i * window.innerWidth) / lightCount + 25;
-      const y = 20 + Math.sin(i * 0.5) * 10;
+      const y = 15 + Math.sin(i * 0.5) * 8;
       ctx.lineTo(x, y);
     }
     ctx.stroke();
     
     // Draw lights
-    lights.forEach(light => {
+    lights.forEach((light, i) => {
       light.brightness += (Math.random() - 0.5) * 0.1;
       light.brightness = Math.max(0.3, Math.min(1, light.brightness));
       
@@ -115,8 +115,12 @@ function initChristmasLights() {
       ctx.fillStyle = light.color;
       ctx.globalAlpha = alpha;
       
+      // Position lights hanging from wire
+      const wireX = (i * window.innerWidth) / lightCount + 25;
+      const wireY = 15 + Math.sin(i * 0.5) * 8;
+      
       ctx.beginPath();
-      ctx.arc(light.x, light.y, 8, 0, Math.PI * 2);
+      ctx.arc(wireX, wireY + 15, 8, 0, Math.PI * 2);
       ctx.fill();
       
       ctx.globalAlpha = 1;
