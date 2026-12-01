@@ -24,5 +24,5 @@ export const games = [
   { day: 22, name: "Peeping Dorm Manager", appId: 2273420 },
   { day: 23, name: "Steps of Debauchery", appId: 2649970 },
   { day: 24, name: "Handyman Legend", appId: 2127010 },
-  { day: 25, name: "Fox Hime Zero", appId: 844930 }
+  { day: 25, name: "I Opened an Idle Bar So I Can GOON to HOT GIRLS", appId: 4366900, headerUrl: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4366900/0a027f9a63a885a10b71cba062e21d202da3dfd5/header.jpg?t=1795812596" }
 ];

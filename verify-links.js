@@ -25,6 +25,7 @@ async function fetchWithTimeout(url, timeout = TIMEOUT) {
 async function verifyGame(game) {
   const storeUrl = `https://store.steampowered.com/app/${game.appId}/`;
   const headerUrl = `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appId}/header.jpg`;
+  const apiUrl = `https://store.steampowered.com/api/appdetails?appids=${game.appId}`;
   
   const results = {
     day: game.day,
@@ -49,14 +50,31 @@ async function verifyGame(game) {
         const pageTitle = titleTagMatch ? titleTagMatch[1] : '';
         
         const isAgeCheck = pageTitle.includes('Steam Age Check') || html.includes('please enter your birth date');
+        const isSignIn = pageTitle.includes('Sign In') || html.includes('login');
         const hasGameContent = html.includes(`"appid":${game.appId}`) || 
                               html.includes(`app/${game.appId}`) ||
                               pageTitle.toLowerCase().includes(game.name.toLowerCase().split(/[\s:-]+/)[0]);
         
-        if (isAgeCheck && hasGameContent) {
+        if ((isAgeCheck || isSignIn) && hasGameContent) {
           results.storeOk = true;
         } else if (hasGameContent) {
           results.storeOk = true;
+        } else if (isSignIn) {
+          try {
+            const apiResponse = await fetchWithTimeout(apiUrl);
+            if (apiResponse.ok) {
+              const apiData = await apiResponse.json();
+              if (apiData[game.appId]?.success && apiData[game.appId]?.data?.name) {
+                results.storeOk = true;
+              } else {
+                results.errors.push(`API verification failed for Adult Only app`);
+              }
+            } else {
+              results.errors.push(`Could not verify via API (${apiResponse.status})`);
+            }
+          } catch (apiError) {
+            results.errors.push(`API verification failed: ${apiError.message}`);
+          }
         } else {
           results.errors.push(`Could not verify game on page. Title: "${pageTitle}"`);
         }
@@ -78,7 +96,33 @@ async function verifyGame(game) {
         results.errors.push(`Header URL returned non-image content-type: ${contentType}`);
       }
     } else {
-      results.errors.push(`Header image returned ${headerResponse.status}`);
+      try {
+        const apiResponse = await fetchWithTimeout(apiUrl);
+        if (apiResponse.ok) {
+          const apiData = await apiResponse.json();
+          const headerImage = apiData[game.appId]?.data?.header_image;
+          if (headerImage) {
+            const altHeaderResponse = await fetchWithTimeout(headerImage);
+            if (altHeaderResponse.ok) {
+              const contentType = altHeaderResponse.headers.get('content-type') || '';
+              if (contentType.startsWith('image/')) {
+                results.headerOk = true;
+                results.usedApiHeader = true;
+              } else {
+                results.errors.push(`API header returned non-image content-type: ${contentType}`);
+              }
+            } else {
+              results.errors.push(`API header image returned ${altHeaderResponse.status}`);
+            }
+          } else {
+            results.errors.push(`No header_image found in API response`);
+          }
+        } else {
+          results.errors.push(`Header image returned ${headerResponse.status}, API fallback failed`);
+        }
+      } catch (apiError) {
+        results.errors.push(`Header image returned ${headerResponse.status}, API fallback failed: ${apiError.message}`);
+      }
     }
   } catch (error) {
     results.errors.push(`Header image failed: ${error.message}`);

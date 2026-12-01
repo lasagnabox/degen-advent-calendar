@@ -45,7 +45,7 @@ All 25 games are popular adult-oriented titles from Steam:
 22. Peeping Dorm Manager (2273420)
 23. Steps of Debauchery (2649970)
 24. Handyman Legend (2127010)
-25. Fox Hime Zero (844930)
+25. I Opened an Idle Bar So I Can GOON to HOT GIRLS (4366900)
 
 ## Local Development
 

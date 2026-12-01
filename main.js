@@ -51,7 +51,7 @@ class AdventCalendar {
     door.setAttribute('tabindex', '0');
     door.setAttribute('aria-label', `Day ${game.day}${isOpened ? ' - Already opened' : ''}`);
 
-    const headerUrl = `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appId}/header.jpg`;
+    const headerUrl = game.headerUrl || `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appId}/header.jpg`;
 
     door.innerHTML = `
       <div class="door-inner">
@@ -98,7 +98,7 @@ class AdventCalendar {
   }
 
   showModal(game) {
-    const headerUrl = `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appId}/header.jpg`;
+    const headerUrl = game.headerUrl || `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appId}/header.jpg`;
     const storeUrl = `https://store.steampowered.com/app/${game.appId}/`;
 
     this.modal.querySelector('.game-header').src = headerUrl;
