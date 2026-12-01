@@ -7,9 +7,6 @@
   --accent-christmas-red: #d42426;
   --accent-christmas-green: #165b33;
   --text-light: #e0e0e0;
-  --door-closed: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
-  --door-open: #0f1424;
-  --shadow-glow: 0 0 20px rgba(0, 255, 255, 0.3);
 }
 
 * {
@@ -20,71 +17,31 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background: #0a0e1f;
+  background: linear-gradient(180deg, #0a0e1f 0%, #1a0f2e 50%, #0f1424 100%);
   color: var(--text-light);
   min-height: 100vh;
   padding: 1rem;
   position: relative;
-  overflow-x: hidden;
 }
 
-body::before {
-  content: '';
+#christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+#snowfall-canvas {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
-    radial-gradient(ellipse at top, rgba(22, 91, 51, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at bottom right, rgba(212, 36, 38, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.08) 0%, transparent 50%),
-    linear-gradient(180deg, #0a0e1f 0%, #0f1424 50%, #0a0e1f 100%);
-  z-index: -2;
+  z-index: 1;
   pointer-events: none;
-}
-
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10px) translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) translateX(20px);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body::after {
-    content: '';
-    position: fixed;
-    top: -10px;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-      radial-gradient(2px 2px at 20% 30%, white, transparent),
-      radial-gradient(2px 2px at 60% 70%, white, transparent),
-      radial-gradient(1px 1px at 50% 50%, white, transparent),
-      radial-gradient(1px 1px at 80% 10%, white, transparent),
-      radial-gradient(2px 2px at 90% 60%, white, transparent),
-      radial-gradient(1px 1px at 33% 80%, white, transparent),
-      radial-gradient(1px 1px at 15% 90%, white, transparent);
-    background-size: 200% 200%;
-    background-position: 0% 0%;
-    animation: snowfall 20s linear infinite;
-    opacity: 0.4;
-    z-index: -1;
-    pointer-events: none;
-  }
 }
 
 .age-gate {
@@ -93,7 +50,7 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, #0a0e1f 0%, #0f1424 50%, #0a0e1f 100%);
+  background: linear-gradient(180deg, #0a0e1f 0%, #1a0f2e 50%, #0f1424 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,6 +129,8 @@ body::before {
 #app {
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+  z-index: 10;
 }
 
 header {
@@ -188,14 +147,6 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 20px rgba(212, 36, 38, 0.5));
-  animation: glow 3s ease-in-out infinite alternate;
-  text-shadow: none;
-}
-
-@keyframes glow {
-  from { filter: drop-shadow(0 0 20px rgba(212, 36, 38, 0.5)) brightness(1); }
-  to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6)) brightness(1.2); }
 }
 
 header p {
@@ -241,14 +192,10 @@ header p {
 
 .door {
   position: relative;
+  width: 100%;
   aspect-ratio: 1;
   perspective: 1000px;
   cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.door:hover:not(.opened) {
-  transform: scale(1.05);
 }
 
 .door.opened {
@@ -260,6 +207,7 @@ header p {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   transform: rotateY(0deg);
 }
@@ -272,9 +220,11 @@ header p {
 .door-front,
 .door-back {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -291,7 +241,6 @@ header p {
     inset 0 0 30px rgba(255, 215, 0, 0.1),
     0 4px 20px rgba(0, 0, 0, 0.5);
   position: relative;
-  overflow: hidden;
 }
 
 .door-front::before {
@@ -317,13 +266,6 @@ header p {
   border-radius: 50%;
 }
 
-.door.opened .door-front {
-  border-image: linear-gradient(135deg, var(--accent-gold), #ffed4e) 1;
-  box-shadow: 
-    inset 0 0 40px rgba(255, 215, 0, 0.3),
-    0 0 30px rgba(255, 215, 0, 0.5);
-}
-
 .door-number {
   font-size: 3rem;
   font-weight: bold;
@@ -331,16 +273,8 @@ header p {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
   position: relative;
   z-index: 10;
-}
-
-.door.opened .door-number {
-  background: linear-gradient(135deg, var(--accent-christmas-green), #2a9d5f);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .door-back {
@@ -350,37 +284,38 @@ header p {
   box-shadow: 
     inset 0 0 40px rgba(255, 215, 0, 0.2),
     0 0 30px rgba(255, 215, 0, 0.5);
-  padding: 0.5rem;
+  padding: 0;
   overflow: hidden;
 }
 
 .door-back-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  gap: 0.3rem;
   width: 100%;
+  height: 100%;
+  position: relative;
 }
 
 .door-back img {
-  max-width: 90%;
-  max-height: 70%;
-  object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .door-back span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 14, 31, 0.95);
+  color: var(--accent-gold);
   font-weight: 600;
   font-size: 0.65rem;
-  color: var(--accent-gold);
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
   text-align: center;
+  padding: 0.4rem 0.2rem;
   line-height: 1.2;
-  max-width: 95%;
-  word-wrap: break-word;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
 }
 
 .modal {
@@ -546,9 +481,12 @@ header p {
     transition: none !important;
   }
 
-  body::after {
+  #snowfall-canvas {
+    display: none !important;
+  }
+
+  #christmas-lights {
     animation: none !important;
-    opacity: 0.2 !important;
   }
 }
 
@@ -576,6 +514,11 @@ header p {
   }
 
   .door-back span {
-    font-size: 0.6rem;
+    font-size: 0.55rem;
+    padding: 0.3rem 0.1rem;
+  }
+
+  #christmas-lights {
+    height: 40px;
   }
 }

@@ -3,6 +3,136 @@ import { games } from './games.js';
 
 const OPENED_DOORS_KEY = 'degen-advent-opened-doors';
 
+// Christmas effects
+function initChristmasEffects() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  if (!prefersReducedMotion) {
+    initSnowfall();
+    initChristmasLights();
+  }
+}
+
+function initSnowfall() {
+  const canvas = document.getElementById('snowfall-canvas');
+  if (!canvas) return;
+  
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  const snowflakeCount = window.innerWidth < 640 ? 50 : 100;
+  const snowflakes = [];
+  
+  for (let i = 0; i < snowflakeCount; i++) {
+    snowflakes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 3 + 1,
+      speed: Math.random() * 1 + 0.5,
+      wind: Math.random() * 0.5 - 0.25
+    });
+  }
+  
+  function animateSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
+    
+    snowflakes.forEach(flake => {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fill();
+      
+      flake.y += flake.speed;
+      flake.x += flake.wind;
+      
+      if (flake.y > canvas.height) {
+        flake.y = -10;
+        flake.x = Math.random() * canvas.width;
+      }
+      
+      if (flake.x > canvas.width) flake.x = 0;
+      if (flake.x < 0) flake.x = canvas.width;
+    });
+    
+    requestAnimationFrame(animateSnow);
+  }
+  
+  animateSnow();
+  
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+}
+
+function initChristmasLights() {
+  const canvas = document.getElementById('christmas-lights');
+  if (!canvas) return;
+  
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = 60;
+  
+  const lightCount = Math.floor(window.innerWidth / 50);
+  const lights = [];
+  const colors = ['#d42426', '#165b33', '#ffd700', '#00ffff', '#ff00ff'];
+  
+  for (let i = 0; i < lightCount; i++) {
+    lights.push({
+      x: (i * window.innerWidth) / lightCount + 25,
+      y: 30,
+      color: colors[i % colors.length],
+      brightness: Math.random()
+    });
+  }
+  
+  function animateLights() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw wire
+    ctx.strokeStyle = 'rgba(100, 100, 100, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 20);
+    for (let i = 0; i < lightCount; i++) {
+      const x = (i * window.innerWidth) / lightCount + 25;
+      const y = 20 + Math.sin(i * 0.5) * 10;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    
+    // Draw lights
+    lights.forEach(light => {
+      light.brightness += (Math.random() - 0.5) * 0.1;
+      light.brightness = Math.max(0.3, Math.min(1, light.brightness));
+      
+      const alpha = light.brightness;
+      ctx.shadowBlur = 20 * alpha;
+      ctx.shadowColor = light.color;
+      ctx.fillStyle = light.color;
+      ctx.globalAlpha = alpha;
+      
+      ctx.beginPath();
+      ctx.arc(light.x, light.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    });
+    
+    requestAnimationFrame(animateLights);
+  }
+  
+  animateLights();
+  
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+  });
+}
+
 class AdventCalendar {
   constructor() {
     this.openedDoors = this.loadOpenedDoors();
@@ -186,5 +316,6 @@ function setupAgeGate() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initChristmasEffects();
   setupAgeGate();
 });
