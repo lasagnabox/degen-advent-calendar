@@ -1,0 +1,28 @@
+// 25 popular "degen" games with real Steam app IDs
+export const games = [
+  { day: 1, name: "Balatro", appId: 2379780 },
+  { day: 2, name: "Vampire Survivors", appId: 1794680 },
+  { day: 3, name: "Hades", appId: 1145360 },
+  { day: 4, name: "The Binding of Isaac: Rebirth", appId: 250900 },
+  { day: 5, name: "Risk of Rain 2", appId: 632360 },
+  { day: 6, name: "Stardew Valley", appId: 413150 },
+  { day: 7, name: "Factorio", appId: 427520 },
+  { day: 8, name: "Rust", appId: 252490 },
+  { day: 9, name: "Lethal Company", appId: 1966720 },
+  { day: 10, name: "Dave the Diver", appId: 1868140 },
+  { day: 11, name: "Content Warning", appId: 2881650 },
+  { day: 12, name: "Brotato", appId: 1942280 },
+  { day: 13, name: "Slay the Spire", appId: 646570 },
+  { day: 14, name: "Dead Cells", appId: 588650 },
+  { day: 15, name: "Enter the Gungeon", appId: 311690 },
+  { day: 16, name: "Terraria", appId: 105600 },
+  { day: 17, name: "Idle Champions of the Forgotten Realms", appId: 627690 },
+  { day: 18, name: "Cookie Clicker", appId: 1454400 },
+  { day: 19, name: "Deep Rock Galactic", appId: 548430 },
+  { day: 20, name: "Hades II", appId: 1145350 },
+  { day: 21, name: "Buckshot Roulette", appId: 2835570 },
+  { day: 22, name: "Loop Hero", appId: 1282730 },
+  { day: 23, name: "Against the Storm", appId: 1336490 },
+  { day: 24, name: "Peglin", appId: 1296610 },
+  { day: 25, name: "Luck be a Landlord", appId: 1404850 }
+];

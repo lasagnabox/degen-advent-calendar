@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Degen Games Advent Calendar 2026</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>🎰 Degen Games Advent Calendar 🎲</h1>
+        <p>25 games that will consume your life (Steam edition)</p>
+        <button id="reset-btn" class="reset-btn">Reset All Doors</button>
+      </header>
+      <main>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </main>
+      <div id="modal" class="modal">
+        <div class="modal-content">
+          <button class="modal-close" aria-label="Close">&times;</button>
+          <div class="game-reveal">
+            <img class="game-header" alt="" />
+            <h2 class="game-title"></h2>
+            <div class="redirect-notice">
+              <p>Taking you to Steam...</p>
+              <button class="go-now-btn">Go Now →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
